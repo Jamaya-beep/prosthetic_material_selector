@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orthomatch — Prosthetic Material Selector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Orthomatch home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36"><path d="M18 3v30M3 18h30" /><circle cx="18" cy="18" r="7" /></svg>
+        </span>
+        <span>ORTHOMATCH</span>
+      </a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a class="active" href="#">Material selector</a>
+        <a href="#comparison">Compare</a>
+        <a href="#materials">Materials</a>
+      </nav>
+      <button class="profile-button" type="button" aria-label="Open profile">JD</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Clinical design workspace</p>
+          <h1>Find the right material<br />for every movement.</h1>
+        </div>
+        <p class="hero-copy">Compare performance properties and cost to identify the most suitable material for your prosthetic application.</p>
+      </section>
+
+      <section class="workspace">
+        <aside class="requirements" aria-labelledby="requirements-title">
+          <div class="panel-heading">
+            <div>
+              <p class="step">01 / Requirements</p>
+              <h2 id="requirements-title">Your application</h2>
+            </div>
+            <button class="reset-button" id="reset-button" type="button">Reset</button>
+          </div>
+
+          <form id="requirements-form">
+            <fieldset>
+              <legend>Prosthetic type</legend>
+              <div class="segmented" id="application-options">
+                <button type="button" class="segment active" data-value="limb">Lower limb</button>
+                <button type="button" class="segment" data-value="upper">Upper limb</button>
+                <button type="button" class="segment" data-value="socket">Socket</button>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Activity level</legend>
+              <div class="activity-options" id="activity-options">
+                <button type="button" class="activity" data-value="light">
+                  <span>Light</span><small>Seated &amp; low impact</small>
+                </button>
+                <button type="button" class="activity active" data-value="moderate">
+                  <span>Moderate</span><small>Walking &amp; daily use</small>
+                </button>
+                <button type="button" class="activity" data-value="high">
+                  <span>High</span><small>Sport &amp; demanding use</small>
+                </button>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Priorities <span>Adjust for your needs</span></legend>
+              <div class="range-list">
+                <label>
+                  <span><b>Strength</b><output id="strength-output">70%</output></span>
+                  <input id="strength" type="range" min="0" max="100" value="70" />
+                </label>
+                <label>
+                  <span><b>Lightweight</b><output id="weight-output">60%</output></span>
+                  <input id="weight" type="range" min="0" max="100" value="60" />
+                </label>
+                <label>
+                  <span><b>Flexibility</b><output id="flexibility-output">45%</output></span>
+                  <input id="flexibility" type="range" min="0" max="100" value="45" />
+                </label>
+                <label>
+                  <span><b>Durability</b><output id="durability-output">80%</output></span>
+                  <input id="durability" type="range" min="0" max="100" value="80" />
+                </label>
+                <label>
+                  <span><b>Cost</b><output id="cost-output">50%</output></span>
+                  <input id="cost" type="range" min="0" max="100" value="50" />
+                </label>
+              </div>
+            </fieldset>
+          </form>
+        </aside>
+
+        <section class="results" id="comparison" aria-labelledby="results-title">
+          <div class="panel-heading">
+            <div>
+              <p class="step">02 / Results</p>
+              <h2 id="results-title">Recommended materials</h2>
+            </div>
+            <p class="match-count"><strong id="match-count">6</strong> matches</p>
+          </div>
+
+          <div class="recommended" id="recommended"></div>
+
+          <div class="table-heading">
+            <h3>All materials</h3>
+            <button type="button" class="view-toggle" id="view-toggle" aria-pressed="false">
+              <span>Show detailed properties</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" /></svg>
+            </button>
+          </div>
+          <div class="materials-table" id="materials"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="card-template">
+      <article class="material-card">
+        <div class="card-top">
+          <div class="rank"><span></span></div>
+          <div class="score-ring"><strong></strong><small>match</small></div>
+        </div>
+        <div class="card-body">
+          <p class="material-category"></p>
+          <h3></h3>
+          <p class="material-description"></p>
+          <div class="property-grid"></div>
+        </div>
+        <button type="button" class="details-button">View properties <span>→</span></button>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
